@@ -74,8 +74,6 @@ SmartWard focuses on digitising the **ward-round workflow**: vital signs, medica
 | Build Tool | [Vite](https://vitejs.dev) |
 | Package Manager | [pnpm](https://pnpm.io) |
 
-The app was prototyped screen-by-screen for all three roles, then built as reusable React components (e.g. `Sidebar`, `StatusBadge`) sharing a consistent design system — cards, typography, spacing, and colour-coded status indicators — across every screen.
-
 ## Screens
 
 | Screen | Description |
@@ -125,13 +123,11 @@ git clone https://github.com/suleka-dissanayake/smartward.git
 cd smartward
 
 # Install dependencies
-pnpm install
+npm install
 
 # Start the development server
-pnpm dev
+npm run dev
 ```
-
-The app will be available at `http://localhost:5173` (default Vite port).
 
 ### Available Scripts
 
