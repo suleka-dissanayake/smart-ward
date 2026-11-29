@@ -2,7 +2,7 @@
 
 **Hospital Ward Round & Patient Ticket Management System**
 
-SmartWard is a tablet-first web application that helps doctors, nurses, and ward administrators manage admitted patients from a single, organised system — replacing scattered handwritten ward charts with structured, searchable digital records.
+SmartWard is a tablet-first web application that helps doctors, nurses, and ward administrators manage admitted patients from a single, organised system that is replacing scattered, mostly-unreadable handwritten ward charts with structured, searchable digital records.
 
 ---
 
@@ -29,7 +29,7 @@ SmartWard is a tablet-first web application that helps doctors, nurses, and ward
 
 ## About the Project
 
-Most hospital wards still rely on handwritten charts and fragmented digital tools. This creates real risks to patient care — illegible handwriting, lost or misfiled records, no real-time visibility of bed/ward status, and difficulty tracing who recorded or administered what, and when.
+Most hospital wards still rely on handwritten charts and fragmented digital tools. This creates real risks to patient care, which means illegible handwriting, lost or misfiled records, no real-time visibility of bed/ward status, and difficulty tracing who recorded or administered what, and when.
 
 SmartWard focuses on digitising the **ward-round workflow**: vital signs, medications, clinical/nursing notes, and patient history, in a fast, tablet-friendly interface designed for bedside use.
 
@@ -42,6 +42,7 @@ SmartWard focuses on digitising the **ward-round workflow**: vital signs, medica
 - Nursing notes
 - Patient history timeline
 - Ward & bed management
+- Real-time status tracking
 
 ## Features
 
@@ -68,7 +69,7 @@ SmartWard focuses on digitising the **ward-round workflow**: vital signs, medica
 | Layer | Technology |
 |---|---|
 | UI Library | [React 19](https://react.dev) |
-| Language | JavaScript (ES modules) — JSX on the frontend, Node.js on the backend |
+| Language | [JavaScript (ES modules) — JSX on the frontend, Node.js on the backend](https://web.dev/javascript) |
 | Styling | [CSS with Tailwind CSS v4](https://tailwindcss.com) |
 | Build Tool | [Vite](https://vitejs.dev) |
 | Package Manager | [pnpm](https://pnpm.io) |
