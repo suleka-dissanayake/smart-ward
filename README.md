@@ -185,3 +185,6 @@ Miss. A. Ann Sinthusa — Faculty of Applied Science — University of Vavuniya
 ## License
 
 This project was developed for academic purposes as part of IT 3162 at University of Vavuniya.
+
+## Database design
+The collections, relationships and role rules follow the project's ER diagram — see [`docs/DATABASE.md`](./docs/DATABASE.md).
