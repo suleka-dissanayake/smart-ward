@@ -1,4 +1,3 @@
-// We are going to run this locally
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:5000/api';
 const TOKEN_KEY = 'smartward_token';
@@ -85,4 +84,4 @@ export const notificationsApi = {
   create: (body) => post('/notifications', body),
 };
 
-export const seedDb = () => fetch(`${BASE_URL}/seed`, { method: 'POST' }).then((r) => r.json()); // for export to local mongodb database
+export const seedDb = () => fetch(`${BASE_URL}/seed`, { method: 'POST' }).then((r) => r.json());

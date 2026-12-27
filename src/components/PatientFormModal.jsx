@@ -33,7 +33,6 @@ export default function PatientFormModal({ patient, onSaved, onClose }) {
   });
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
 
-  // A bed is selectable if it is empty, or it is the one this (non-discharged) patient already holds.
   const freeBeds = (wardId) =>
     (wards.find((w) => w._id === wardId)?.beds ?? []).filter(
       (b) => !b.isOccupied || (editing && patient.status !== 'Discharged' && idOf(patient.ward) === wardId && b.bedNumber === patient.bed),
@@ -46,7 +45,6 @@ export default function PatientFormModal({ patient, onSaved, onClose }) {
         setDoctors(d.data);
         setNurses(n.data);
         if (!editing) {
-          // Pre-select the logged-in clinician's own ward if it has a free bed, else the first ward that does.
           const hasFree = (x) => x.beds.some((b) => !b.isOccupied);
           const myWardId = idOf([...d.data, ...n.data].find((x) => x._id === user?.id)?.ward);
           const ward = w.data.find((x) => x._id === myWardId && hasFree(x)) ?? w.data.find(hasFree) ?? w.data[0];
@@ -61,10 +59,8 @@ export default function PatientFormModal({ patient, onSaved, onClose }) {
       })
       .catch((err) => setError(err instanceof Error ? err.message : 'Failed to load form data'))
       .finally(() => setLoading(false));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Staff assigned to a ward are offered first; if the ward has none yet, everyone is offered.
   const inWard = (list, wardId) => {
     const here = list.filter((u) => idOf(u.ward) === wardId);
     return here.length ? here : list;
@@ -125,7 +121,6 @@ export default function PatientFormModal({ patient, onSaved, onClose }) {
     }
   };
 
-  // Keep the current assignee selectable even if they have since been deactivated.
   const withCurrent = (list, current) => {
     const id = idOf(current);
     if (!id || list.some((u) => u._id === id)) return list;

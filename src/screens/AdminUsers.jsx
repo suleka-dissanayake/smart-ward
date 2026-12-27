@@ -25,7 +25,6 @@ export default function AdminUsers() {
   const [roleFilter, setRoleFilter] = useState('All');
   const [toast, setToast] = useState(null);
 
-  // `editing === null` + `showForm` => add; `editing` set => edit
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState(null);
   const [form, setForm] = useState({ ...EMPTY_FORM });
@@ -101,7 +100,6 @@ export default function AdminUsers() {
     try {
       if (editing) {
         const { name, email, role, department, ward, status } = form;
-        // Admins have no department or ward (ER: Admin = id, name, email).
         await usersApi.update(editing._id, { name, email, role, status, ...(role === 'admin' ? {} : { department, ward }) });
         showToast(`${name} updated.`);
       } else {
@@ -112,7 +110,7 @@ export default function AdminUsers() {
       setShowForm(false);
       void load();
     } catch (err) {
-      setFormError(err instanceof Error ? err.message : 'Failed to save user'); // keep the form open so nothing is lost
+      setFormError(err instanceof Error ? err.message : 'Failed to save user');
     } finally {
       setSaving(false);
     }

@@ -67,7 +67,6 @@ export default function RecordVitals({ patientId, onBack }) {
 
   return (
     <div className="flex-1 overflow-y-auto bg-slate-50 p-6">
-      {/* Header */}
       <div className="flex items-center gap-3 mb-6">
         <button
           onClick={onBack}
@@ -85,7 +84,6 @@ export default function RecordVitals({ patientId, onBack }) {
         </div>
       </div>
 
-      {/* Latest vitals */}
       {patient && patient.vitals.length > 0 && (
         <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-5 mb-6">
           <h2 className="text-sm font-bold text-slate-700 mb-3">Latest Recorded Vitals</h2>
@@ -107,7 +105,6 @@ export default function RecordVitals({ patientId, onBack }) {
         </div>
       )}
 
-      {/* Form */}
       <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-6">
         <h2 className="text-sm font-bold text-slate-900 mb-5">New Vitals Entry</h2>
         <form onSubmit={handleSubmit} className="space-y-4">

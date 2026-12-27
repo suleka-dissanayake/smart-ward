@@ -27,7 +27,6 @@ export default function WardBedView({ onNavigate }) {
 
   const wardOptions = ['All Wards', ...wards.map((w) => w.name)];
 
-  // Look up the patient lying in each bed: (ward id + bed number) -> patient
   const patientAt = new Map(patients.map((p) => [`${wardIdOf(p)}|${p.bed}`, p]));
 
   const filtered = wards
@@ -50,7 +49,6 @@ export default function WardBedView({ onNavigate }) {
         <p className="text-sm text-slate-500 mt-0.5">Visual overview of ward occupancy</p>
       </div>
 
-      {/* Ward selector */}
       <div className="flex gap-2 flex-wrap">
         {wardOptions.map((w) => (
           <button
@@ -67,7 +65,6 @@ export default function WardBedView({ onNavigate }) {
         ))}
       </div>
 
-      {/* Stats row */}
       <div className="grid grid-cols-3 gap-4">
         {[
           { label: 'Total Beds', value: filtered.length, color: 'bg-blue-600' },
@@ -84,7 +81,6 @@ export default function WardBedView({ onNavigate }) {
         ))}
       </div>
 
-      {/* Legend */}
       <div className="flex items-center gap-6">
         <span className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Legend:</span>
         {[
@@ -100,7 +96,6 @@ export default function WardBedView({ onNavigate }) {
         ))}
       </div>
 
-      {/* Bed grid */}
       <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-5">
         <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 gap-3">
           {filtered.map((b) => {

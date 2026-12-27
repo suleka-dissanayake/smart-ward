@@ -25,7 +25,7 @@ export default function DoctorDashboard({ user, onNavigate }) {
 
   useEffect(() => {
     void load();
-  }, [user.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [user.id]);
 
   if (loading) return <Spinner label="Loading dashboard..." />;
 

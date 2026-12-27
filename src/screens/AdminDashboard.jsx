@@ -14,7 +14,6 @@ export default function AdminDashboard({ onNavigate }) {
       .then((res) => setStats(res.data))
       .catch((err) => setError(err instanceof Error ? err.message : 'Failed to load dashboard'));
 
-    // Recent system activity: the latest records created across all patients.
     patientsApi
       .list()
       .then((res) =>
@@ -26,7 +25,6 @@ export default function AdminDashboard({ onNavigate }) {
         ),
       )
       .catch(() => {
-        /* the stats error above already tells the user the backend is unreachable */
       });
   }, []);
 

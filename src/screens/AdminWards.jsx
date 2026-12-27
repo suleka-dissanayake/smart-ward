@@ -25,7 +25,6 @@ export default function AdminWards({ onNavigate }) {
   const [busy, setBusy] = useState(false);
   const [dialogError, setDialogError] = useState('');
 
-  // form state shared by the small dialogs
   const [wardForm, setWardForm] = useState({ name: '', totalBeds: '', description: '' });
   const [bedForm, setBedForm] = useState({ label: '', count: '1' });
   const [assignSearch, setAssignSearch] = useState('');
@@ -52,7 +51,6 @@ export default function AdminWards({ onNavigate }) {
   }, []);
 
   const selected = wards.find((w) => w._id === selectedId);
-  // ER: Ward has Doctor / Nurse
   const staffNames = (role) =>
     staff
       .filter((u) => u.role === role && (u.ward?._id ?? u.ward) === selected?._id)
@@ -68,13 +66,12 @@ export default function AdminWards({ onNavigate }) {
     if (!busy) setDialog(null);
   };
 
-  /** Runs an API action; keeps the dialog open and shows the server's message on failure. */
   const run = async (action, successMsg, after) => {
     setBusy(true);
     setDialogError('');
     try {
       await action();
-      await load(); // refresh first so the page never flashes an empty/stale state
+      await load();
       setDialog(null);
       showToast(successMsg);
       after?.();
@@ -109,8 +106,6 @@ export default function AdminWards({ onNavigate }) {
   const bedRows = selected?.beds ?? [];
   const available = selected ? selected.totalBeds - selected.occupiedBeds : 0;
 
-  // Patients that could be moved into a free bed: everyone except those already in this ward's other beds is fine,
-  // so list all; discharged patients are re-admitted into the chosen bed.
   const assignable = patients
     .filter((p) => {
       const q = assignSearch.toLowerCase();
@@ -152,7 +147,6 @@ export default function AdminWards({ onNavigate }) {
         </div>
       )}
 
-      {/* Ward selector cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {wards.map((w) => {
           const pct = w.totalBeds > 0 ? Math.round((w.occupiedBeds / w.totalBeds) * 100) : 0;
@@ -183,7 +177,6 @@ export default function AdminWards({ onNavigate }) {
         })}
       </div>
 
-      {/* Selected ward */}
       {selected && (
         <div className="bg-white rounded-xl border border-slate-100 shadow-sm">
           <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 flex-wrap gap-3">
@@ -298,7 +291,6 @@ export default function AdminWards({ onNavigate }) {
         </div>
       )}
 
-      {/* ---------- dialogs ---------- */}
       {dialog?.kind === 'add-ward' && (
         <Modal title="Add New Ward" subtitle="Beds are numbered automatically — you can add or rename them later" onClose={close}>
           <form

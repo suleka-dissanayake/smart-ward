@@ -39,7 +39,6 @@ export default function Login() {
 
   return (
     <div className="min-h-screen flex" style={{ background: 'linear-gradient(135deg, #EBF4FF 0%, #E0F2FE 50%, #E6F7F5 100%)' }}>
-      {/* Left panel */}
       <div className="hidden lg:flex flex-col justify-between w-[45%] bg-blue-700 p-12 relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           {[...Array(6)].map((_, i) => (
@@ -72,7 +71,6 @@ export default function Login() {
         </div>
       </div>
 
-      {/* Right panel */}
       <div className="flex-1 flex items-center justify-center p-8">
         <div className="w-full max-w-[420px]">
           <div className="bg-white rounded-2xl shadow-xl p-8 border border-slate-100">

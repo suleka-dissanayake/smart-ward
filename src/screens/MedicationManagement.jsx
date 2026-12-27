@@ -10,7 +10,6 @@ import ConfirmDialog from '../components/ConfirmDialog';
 import { Spinner, ErrorState } from '../components/LoadingState';
 
 const ROUTES = ['Oral', 'IV', 'IM', 'SC', 'Topical', 'Inhaled', 'Sublingual'];
-// Default dose times for each frequency (editable in the form).
 const FREQUENCIES = {
   'Once daily': ['08:00'],
   'Twice daily': ['08:00', '20:00'],
@@ -40,7 +39,6 @@ export default function MedicationManagement({ patientId, onBack }) {
   const [busyKey, setBusyKey] = useState(null);
   const [actionError, setActionError] = useState('');
 
-  // Doctors create and discontinue medication orders; nurses administer the doses.
   const { user } = useAuth();
   const isDoctor = user?.role === 'doctor';
   const [showOrder, setShowOrder] = useState(false);
@@ -106,7 +104,6 @@ export default function MedicationManagement({ patientId, onBack }) {
     }
   };
 
-  // Saves the administration to the database, then refreshes the patient record.
   const mark = async (medId, doseIdx) => {
     const key = `${medId}-${doseIdx}`;
     setBusyKey(key);
@@ -153,7 +150,6 @@ export default function MedicationManagement({ patientId, onBack }) {
         </div>
       )}
 
-      {/* Patient strip */}
       <div className="bg-blue-600 text-white rounded-xl p-4 flex items-center gap-4">
         <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center font-bold text-sm">
           {p.name
@@ -184,7 +180,6 @@ export default function MedicationManagement({ patientId, onBack }) {
 
       {p.medications.length === 0 && <p className="text-sm text-slate-500">No medications have been prescribed for this patient.</p>}
 
-      {/* Medications */}
       <div className="space-y-4">
         {p.medications.map((med) => (
           <div key={med._id} className="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden">

@@ -9,7 +9,6 @@ import { assertBedFree, occupyBed, freeBed } from "../utils/beds.js";
 
 const router = Router();
 
-/** ER: Doctor treats Patient, Nurse is assigned to Patient — make sure the ids really are those roles. */
 async function assertStaffRoles({ assignedDoctor, assignedNurse }) {
   if (assignedDoctor !== undefined) {
     const d = await User.findById(assignedDoctor).select("role");
@@ -42,7 +41,6 @@ router.get("/", async (req, res, next) => {
   }
 });
 
-// GET /api/patients/:id
 router.get("/:id", async (req, res, next) => {
   try {
     const patient = await Patient.findById(req.params.id)
@@ -61,7 +59,6 @@ router.get("/:id", async (req, res, next) => {
   }
 });
 
-// POST /api/patients — admit a patient (admin, doctor or nurse)
 router.post(
   "/",
   authorize("admin", "doctor", "nurse"),
@@ -97,7 +94,6 @@ router.post(
 
       await assertStaffRoles({ assignedDoctor, assignedNurse });
 
-      // Refuse to double-book a bed (or use a bed that doesn't exist).
       await assertBedFree(ward, bed);
 
       const patient = await Patient.create({
@@ -117,7 +113,7 @@ router.post(
       try {
         await occupyBed(ward, bed, patient._id);
       } catch (err) {
-        await patient.deleteOne(); // don't leave a patient without a bed
+        await patient.deleteOne();
         throw err;
       }
 
@@ -128,13 +124,11 @@ router.post(
   }
 );
 
-// PATCH /api/patients/:id — edit details, transfer bed, or discharge (admin, doctor)
 router.patch("/:id", authorize("admin", "doctor"), async (req, res, next) => {
   try {
     const existing = await Patient.findById(req.params.id);
     if (!existing) return next(createError("Patient not found", 404));
 
-    // Whitelist: vitals, medications, rounds and notes have their own endpoints.
     const allowed = [
       "name",
       "age",
@@ -162,11 +156,10 @@ router.patch("/:id", authorize("admin", "doctor"), async (req, res, next) => {
     const moving = newWard !== String(existing.ward) || newBed !== existing.bed;
 
     if (discharging) {
-      // A discharged patient releases their bed; keep the old location as history.
       delete updates.ward;
       delete updates.bed;
     } else if (wasDischarged && !reactivating) {
-      delete updates.ward; // can't move a discharged patient without readmitting them
+      delete updates.ward;
       delete updates.bed;
     } else if (moving || reactivating) {
       await assertBedFree(newWard, newBed, existing._id);
@@ -190,13 +183,12 @@ router.patch("/:id", authorize("admin", "doctor"), async (req, res, next) => {
   }
 });
 
-// DELETE /api/patients/:id — permanently remove a patient record (admin, doctor, nurse)
 router.delete("/:id", authorize("admin", "doctor", "nurse"), async (req, res, next) => {
   try {
     const patient = await Patient.findByIdAndDelete(req.params.id);
     if (!patient) return next(createError("Patient not found", 404));
 
-    await freeBed(patient.ward, patient.bed, patient._id); // free the bed if they still held it
+    await freeBed(patient.ward, patient.bed, patient._id);
 
     res.json({ success: true, message: "Patient record deleted" });
   } catch (err) {
@@ -204,12 +196,10 @@ router.delete("/:id", authorize("admin", "doctor", "nurse"), async (req, res, ne
   }
 });
 
-// --- Vitals ---
 
-// POST /api/patients/:id/vitals
 router.post(
   "/:id/vitals",
-  authorize("nurse"), // ER: Nurse records vital signs
+  authorize("nurse"),
   [
     body("temperature").notEmpty(),
     body("bloodPressure").notEmpty(),
@@ -237,7 +227,6 @@ router.post(
   }
 );
 
-// PATCH /api/patients/:id/vitals/:vitalId/diagnosis — ER: Doctor diagnoses a vital-signs record
 router.patch(
   "/:id/vitals/:vitalId/diagnosis",
   authorize("doctor"),
@@ -263,9 +252,7 @@ router.patch(
   }
 );
 
-// --- Medications ---
 
-// POST /api/patients/:id/medications
 router.post(
   "/:id/medications",
   authorize("doctor"),
@@ -284,7 +271,6 @@ router.post(
     try {
       const { name, dose, route, frequency, startDate, endDate } = req.body;
 
-      // `scheduledTimes` arrives as ["08:00", "20:00"]; every dose starts as Pending.
       const times = Array.isArray(req.body.scheduledTimes) ? req.body.scheduledTimes : [];
       if (!times.every((t) => typeof t === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(t))) {
         return next(createError("Scheduled times must be in HH:mm format", 400));
@@ -312,7 +298,6 @@ router.post(
   }
 );
 
-// DELETE /api/patients/:id/medications/:medId — discontinue / remove a medication order
 router.delete("/:id/medications/:medId", authorize("doctor"), async (req, res, next) => {
   try {
     const patient = await Patient.findById(req.params.id);
@@ -327,7 +312,6 @@ router.delete("/:id/medications/:medId", authorize("doctor"), async (req, res, n
   }
 });
 
-// PATCH /api/patients/:id/medications/:medId/doses/:doseIdx — administer a dose
 router.patch("/:id/medications/:medId/doses/:doseIdx", authorize("doctor", "nurse"), async (req, res, next) => {
   try {
     const { id, medId, doseIdx } = req.params;
@@ -339,7 +323,6 @@ router.patch("/:id/medications/:medId/doses/:doseIdx", authorize("doctor", "nurs
     const med = patient.medications.find((m) => String(m._id) === medId);
     if (!med) return next(createError("Medication not found", 404));
 
-    // Validate the index so a bad URL can never create empty array slots.
     if (!Number.isInteger(idx) || idx < 0 || idx >= med.scheduledTimes.length) {
       return next(createError("Dose not found", 404));
     }
@@ -360,9 +343,7 @@ router.patch("/:id/medications/:medId/doses/:doseIdx", authorize("doctor", "nurs
   }
 });
 
-// --- Ward Rounds ---
 
-// POST /api/patients/:id/ward-rounds
 router.post(
   "/:id/ward-rounds",
   authorize("doctor"),
@@ -391,12 +372,10 @@ router.post(
   }
 );
 
-// --- Nursing Notes ---
 
-// POST /api/patients/:id/nursing-notes
 router.post(
   "/:id/nursing-notes",
-  authorize("nurse"), // ER: Nurse writes nursing notes
+  authorize("nurse"),
   [body("note").notEmpty()],
   async (req, res, next) => {
     const errors = validationResult(req);

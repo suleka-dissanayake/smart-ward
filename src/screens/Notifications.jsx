@@ -107,7 +107,6 @@ export default function Notifications({ onNavigate, onUnreadCountChange }) {
     try {
       await notificationsApi.markRead(id);
     } catch {
-      /* offline */
     }
     setNotifications((prev) => prev.map((n) => (n._id === id ? { ...n, isRead: true } : n)));
   };
@@ -116,7 +115,6 @@ export default function Notifications({ onNavigate, onUnreadCountChange }) {
     try {
       await notificationsApi.markAllRead();
     } catch {
-      /* offline */
     }
     setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
   };

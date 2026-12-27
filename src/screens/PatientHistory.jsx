@@ -45,7 +45,6 @@ export default function PatientHistory({ patientId, onBack }) {
   if (loading) return <Spinner label="Loading history..." />;
   if (error || !p) return <ErrorState message={error || 'Patient not found'} onBack={onBack} />;
 
-  // Admission, ward rounds, vitals, administered doses and nursing notes — newest first.
   const unique = buildHistory(p);
 
   return (
@@ -54,7 +53,6 @@ export default function PatientHistory({ patientId, onBack }) {
         ← Back to patient
       </button>
 
-      {/* Patient header */}
       <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-5">
         <div className="flex items-center gap-4">
           <div className="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 font-bold text-base flex items-center justify-center">
@@ -81,7 +79,6 @@ export default function PatientHistory({ patientId, onBack }) {
 
       <h2 className="text-sm font-bold text-slate-700 uppercase tracking-wide px-1">Clinical Timeline</h2>
 
-      {/* Legend */}
       <div className="flex gap-3 flex-wrap">
         {Object.entries(typeConfig).map(([key, cfg]) => (
           <div
@@ -93,10 +90,8 @@ export default function PatientHistory({ patientId, onBack }) {
         ))}
       </div>
 
-      {/* Timeline */}
       <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-6">
         <div className="relative">
-          {/* Vertical line */}
           <div className="absolute left-[19px] top-4 bottom-4 w-px bg-slate-100" />
 
           <div className="space-y-6">
@@ -104,14 +99,12 @@ export default function PatientHistory({ patientId, onBack }) {
               const cfg = typeConfig[entry.type];
               return (
                 <div key={entry.id + i} className="flex gap-4 relative">
-                  {/* Dot */}
                   <div
                     className={`w-10 h-10 rounded-full ${cfg.bg} border-2 ${cfg.border} flex items-center justify-center flex-shrink-0 z-10 text-sm`}
                   >
                     {cfg.icon}
                   </div>
 
-                  {/* Content */}
                   <div className={`flex-1 rounded-xl border ${cfg.border} ${cfg.bg} p-4`}>
                     <div className="flex items-start justify-between">
                       <div>

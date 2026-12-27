@@ -1,11 +1,9 @@
-// Shared seeding logic — used by both `npm run seed` (CLI) and POST /api/seed (HTTP).
 import User from "../models/User.js";
 import Ward from "../models/Ward.js";
 import Bed from "../models/Bed.js";
 import Patient from "../models/Patient.js";
 import Notification from "../models/Notification.js";
 
-// Beds are their own collection (ER: Ward 1 —has— M Bed).
 const makeBeds = (ward, prefix, count) =>
   Array.from({ length: count }, (_, i) => ({
     ward,
@@ -85,7 +83,6 @@ export async function seedDatabase(log = () => {}) {
   ]);
   log("Users created (7)");
 
-  // ER: Admin manages Ward. Each ward is managed by the admin who set it up.
   const [medWard, surgWard, cardWard, respWard] = await Ward.create([
     { name: "Medical Ward A", description: "General medicine", managedBy: ibrahim._id },
     { name: "Surgical Ward B", description: "Pre- and post-operative care", managedBy: ibrahim._id },
@@ -101,7 +98,6 @@ export async function seedDatabase(log = () => {}) {
   log("Wards created (4)");
   log("Beds created (58)");
 
-  // ER: Ward has Doctor / Nurse, and Admin manages Doctor / Nurse.
   const staffWard = [
     [ahmed, medWard],
     [sarah, surgWard],
@@ -548,7 +544,6 @@ export async function seedDatabase(log = () => {}) {
   ]);
   log(`Patients created (${patients.length})`);
 
-  // ER: Bed holds Patient — mark each patient's bed occupied and link it.
   for (const patient of patients) {
     const bed = await Bed.findOneAndUpdate(
       { ward: patient.ward, bedNumber: patient.bed },
@@ -557,7 +552,6 @@ export async function seedDatabase(log = () => {}) {
     if (!bed) throw new Error(`Seed data error: bed ${patient.bed} not found for ${patient.name}`);
   }
 
-  // ER: Doctor diagnoses Vital signs — the treating doctor has reviewed some recorded vitals.
   const [mohammed, , omar, , khalid] = patients;
   const diagnose = (patient, index, text, hoursAfter = 2) => {
     const v = patient.vitals[index];

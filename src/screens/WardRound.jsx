@@ -96,7 +96,6 @@ export default function WardRound({ patientId, doctorName, inSession, onBack, on
 
       {error && <div className="bg-red-50 text-red-700 text-sm px-4 py-3 rounded-lg border border-red-100">⚠ {error}</div>}
 
-      {/* Patient info */}
       <div className="bg-blue-600 text-white rounded-xl p-4 flex items-center gap-4">
         <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center font-bold text-sm">
           {(p?.name ?? '?')
@@ -115,7 +114,6 @@ export default function WardRound({ patientId, doctorName, inSession, onBack, on
       </div>
 
       <div className="grid grid-cols-2 gap-4">
-        {/* Vitals summary */}
         <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-5">
           <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-3">Latest Vital Signs</h3>
           {p?.vitals?.[0] ? (
@@ -139,7 +137,6 @@ export default function WardRound({ patientId, doctorName, inSession, onBack, on
           )}
         </div>
 
-        {/* Current meds */}
         <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-5">
           <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-3">Current Medications</h3>
           <div className="space-y-2">
@@ -155,7 +152,6 @@ export default function WardRound({ patientId, doctorName, inSession, onBack, on
         </div>
       </div>
 
-      {/* Previous notes */}
       {last && (
         <div className="bg-slate-100 rounded-xl p-5 border border-slate-200">
           <p className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">
@@ -170,7 +166,6 @@ export default function WardRound({ patientId, doctorName, inSession, onBack, on
         </div>
       )}
 
-      {/* Form */}
       <form onSubmit={handleSave} className="space-y-4">
         <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-5 space-y-4">
           <h2 className="text-sm font-bold text-slate-900">New Ward Round Entry</h2>

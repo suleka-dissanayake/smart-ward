@@ -39,7 +39,6 @@ export default function Reports() {
 
   const byStatus = ['Stable', 'Attention', 'Critical', 'Discharged'].map((s) => ({ s, n: patients.filter((p) => p.status === s).length }));
 
-  // Records created per day over the last 7 days (counted from the patients' embedded records).
   const days = Array.from({ length: 7 }, (_, i) => {
     const d = new Date();
     d.setDate(d.getDate() - (6 - i));

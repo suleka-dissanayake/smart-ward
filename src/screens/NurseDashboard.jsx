@@ -27,14 +27,13 @@ export default function NurseDashboard({ user, onNavigate }) {
 
   useEffect(() => {
     void load();
-  }, [user.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [user.id]);
 
   if (loading) return <Spinner label="Loading dashboard..." />;
 
   const vitalsOverdue = patients.filter((p) => vitalsDue(p)).length;
   const medsDue = patients.reduce((n, p) => n + pendingDoses(p), 0);
 
-  // The five most recent things recorded across my patients (vitals, doses given, nursing notes).
   const recent = patients
     .flatMap((p) =>
       buildHistory(p)

@@ -30,7 +30,6 @@ router.get("/:id", async (req, res, next) => {
   }
 });
 
-// POST /api/wards — create a ward and its beds (admin). The creating admin becomes its manager.
 router.post(
   "/",
   authorize("admin"),
@@ -54,7 +53,6 @@ router.post(
 
 router.patch("/:id", authorize("admin"), async (req, res, next) => {
   try {
-    // Only name/description are editable here — beds have their own endpoints.
     const updates = {};
     if (req.body.name !== undefined) updates.name = req.body.name;
     if (req.body.description !== undefined) updates.description = req.body.description;
@@ -74,7 +72,7 @@ router.delete("/:id", authorize("admin"), async (req, res, next) => {
       return next(createError("Cannot delete ward with occupied beds", 400));
     }
     await Bed.deleteMany({ ward: ward._id });
-    await User.updateMany({ ward: ward._id }, { $unset: { ward: "" } }); // staff become unassigned
+    await User.updateMany({ ward: ward._id }, { $unset: { ward: "" } });
     await ward.deleteOne();
     res.json({ success: true, message: "Ward deleted" });
   } catch (err) {
@@ -82,7 +80,6 @@ router.delete("/:id", authorize("admin"), async (req, res, next) => {
   }
 });
 
-// POST /api/wards/:id/beds — add one bed (optional bedNumber) or `count` auto-numbered beds
 router.post("/:id/beds", authorize("admin"), async (req, res, next) => {
   try {
     const ward = await Ward.findById(req.params.id);
@@ -106,7 +103,6 @@ router.post("/:id/beds", authorize("admin"), async (req, res, next) => {
   }
 });
 
-// DELETE /api/wards/:id/beds/:bedNumber — remove an empty bed
 router.delete("/:id/beds/:bedNumber", authorize("admin"), async (req, res, next) => {
   try {
     const ward = await Ward.findById(req.params.id);

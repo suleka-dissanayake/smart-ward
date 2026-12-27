@@ -5,10 +5,6 @@ import { activePatients, bySeverity, hadRoundToday, latestVitals, wardNameOf } f
 import StatusBadge from '../components/StatusBadge';
 import { Spinner, ErrorState } from '../components/LoadingState';
 
-/**
- * A guided ward round: the doctor's assigned patients in priority order
- * (critical first), with progress for today and a one-tap "next patient".
- */
 export default function WardRoundSession({ user, onNavigate }) {
   const [patients, setPatients] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -49,7 +45,6 @@ export default function WardRoundSession({ user, onNavigate }) {
         )}
       </div>
 
-      {/* Progress */}
       <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-5">
         <div className="flex items-center justify-between mb-2">
           <span className="text-sm font-semibold text-slate-800">
@@ -81,7 +76,6 @@ export default function WardRoundSession({ user, onNavigate }) {
         </div>
       )}
 
-      {/* Queue */}
       {patients.length > 0 && (
         <div className="bg-white rounded-xl border border-slate-100 shadow-sm divide-y divide-slate-50">
           {[...pending, ...patients.filter((p) => hadRoundToday(p))].map((p, i) => {

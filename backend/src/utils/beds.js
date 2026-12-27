@@ -2,7 +2,6 @@ import Ward from "../models/Ward.js";
 import Bed from "../models/Bed.js";
 import { createError } from "../middleware/errorHandler.js";
 
-/** Throws unless the bed exists in the ward and is free (or already held by `patientId`). */
 export async function assertBedFree(wardId, bedNumber, patientId) {
   const ward = await Ward.findById(wardId).select("name");
   if (!ward) throw createError("Ward not found", 404);
@@ -13,17 +12,15 @@ export async function assertBedFree(wardId, bedNumber, patientId) {
   }
 }
 
-/** Atomically claims the bed for the patient (fails if someone else holds it). */
 export async function occupyBed(wardId, bedNumber, patientId) {
   const bed = await Bed.findOneAndUpdate(
     { ward: wardId, bedNumber, $or: [{ isOccupied: false }, { patientId }] },
     { isOccupied: true, patientId },
     { new: true }
   );
-  if (!bed) await assertBedFree(wardId, bedNumber, patientId); // throws the precise reason
+  if (!bed) await assertBedFree(wardId, bedNumber, patientId);
 }
 
-/** Frees the bed, but only if it is not now held by a different patient. */
 export async function freeBed(wardId, bedNumber, patientId) {
   await Bed.updateOne(
     { ward: wardId, bedNumber, $or: [{ patientId }, { patientId: { $exists: false } }, { patientId: null }] },
@@ -31,7 +28,6 @@ export async function freeBed(wardId, bedNumber, patientId) {
   );
 }
 
-/** Suggests the next bed label: "A-04" -> "A-05", "7" -> "8". */
 export function nextBedNumber(existing) {
   const last = existing[existing.length - 1];
   const m = last ? /^(.*?)(\d+)$/.exec(last) : null;

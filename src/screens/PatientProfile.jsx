@@ -25,7 +25,6 @@ export default function PatientProfile({ patientId, role, onNavigate, onBack }) 
   const [showDischarge, setShowDischarge] = useState(false);
   const [showRemove, setShowRemove] = useState(false);
   const [notice, setNotice] = useState('');
-  // ER: Doctor diagnoses Vital signs
   const [diagFor, setDiagFor] = useState(null);
   const [diagText, setDiagText] = useState('');
   const [diagBusy, setDiagBusy] = useState(false);
@@ -44,7 +43,7 @@ export default function PatientProfile({ patientId, role, onNavigate, onBack }) 
       setDiagBusy(false);
     }
   };
-  const canManage = role === 'admin' || role === 'doctor'; // edit + discharge; everyone may remove
+  const canManage = role === 'admin' || role === 'doctor';
 
   const done = (message) => {
     setShowEdit(false);
@@ -79,7 +78,6 @@ export default function PatientProfile({ patientId, role, onNavigate, onBack }) 
 
   return (
     <div className="flex-1 overflow-y-auto bg-slate-50 p-6 space-y-5">
-      {/* Back */}
       <button onClick={onBack} className="flex items-center gap-2 text-sm text-slate-500 hover:text-blue-600 transition-colors font-medium">
         ← Back to list
       </button>
@@ -90,7 +88,6 @@ export default function PatientProfile({ patientId, role, onNavigate, onBack }) 
         </div>
       )}
 
-      {/* Header card */}
       <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-5">
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-4">
@@ -182,7 +179,6 @@ export default function PatientProfile({ patientId, role, onNavigate, onBack }) 
         )}
       </div>
 
-      {/* Tabs */}
       <div className="flex gap-1 bg-white rounded-xl border border-slate-100 shadow-sm p-1">
         {tabs.map((t) => (
           <button
@@ -197,7 +193,6 @@ export default function PatientProfile({ patientId, role, onNavigate, onBack }) 
         ))}
       </div>
 
-      {/* Tab content */}
       {tab === 'overview' && (
         <div className="grid grid-cols-2 gap-4">
           <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-5">

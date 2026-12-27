@@ -68,7 +68,6 @@ router.post(
       const isStaff = role !== "admin";
       if (isStaff && ward && !(await Ward.exists({ _id: ward }))) return next(createError("Ward not found", 400));
 
-      // ER: Admin manages Doctor/Nurse — the creating admin becomes their manager; Ward has Doctor/Nurse.
       const user = await User.create({
         name,
         email,
@@ -87,14 +86,12 @@ router.post(
 router.patch("/:id", authorize("admin"), async (req, res, next) => {
   try {
     const { password, ...updates } = req.body;
-    // Don't let an admin lock themselves out or demote themselves.
     if (
       String(req.user._id) === req.params.id &&
       (updates.status === "Inactive" || (updates.role && updates.role !== "admin"))
     ) {
       return next(createError("You cannot deactivate or demote your own account", 400));
     }
-    // Changing a doctor/nurse into a different role would orphan the patients assigned to them.
     if (updates.role) {
       const current = await User.findById(req.params.id);
       if (current && current.role !== updates.role && current.role !== "admin") {
@@ -109,7 +106,6 @@ router.patch("/:id", authorize("admin"), async (req, res, next) => {
           );
       }
     }
-    // Whitelist the editable fields; the ward (ER: Ward has Doctor/Nurse) can be set or cleared.
     const set = {};
     for (const k of ["name", "email", "role", "department", "status"])
       if (updates[k] !== undefined) set[k] = updates[k];
@@ -122,7 +118,7 @@ router.patch("/:id", authorize("admin"), async (req, res, next) => {
         change.$unset = { ward: "" };
       }
     }
-    if (set.role === "admin") change.$unset = { ...change.$unset, ward: "", managedBy: "" }; // admins have no ward/manager
+    if (set.role === "admin") change.$unset = { ...change.$unset, ward: "", managedBy: "" };
 
     const user = await User.findByIdAndUpdate(req.params.id, change, { new: true, runValidators: true })
       .populate("ward", "name")
@@ -145,7 +141,6 @@ router.delete("/:id", authorize("admin"), async (req, res, next) => {
     if (target.role === "admin" && (await User.countDocuments({ role: "admin" })) <= 1) {
       return next(createError("Cannot delete the last administrator", 400));
     }
-    // Patients reference their doctor/nurse, so staff with patients must be reassigned first.
     if (target.role !== "admin") {
       const field = target.role === "doctor" ? "assignedDoctor" : "assignedNurse";
       const n = await Patient.countDocuments({ [field]: target._id, status: { $ne: "Discharged" } });
